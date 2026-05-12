@@ -6,7 +6,7 @@
 /*   By: khooftma <khooftma@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 16:55:45 by khooftma          #+#    #+#             */
-/*   Updated: 2026/05/11 16:15:44 by khooftma         ###   ########.fr       */
+/*   Updated: 2026/05/12 11:18:24 by khooftma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,11 @@ int	ft_printf(const char *format, ...)
 	while (*format)
 	{
 		if (*format == '%')
-			count += handle_format(*(++format), args);
+		{
+			format++;
+			if (*format)
+				count += handle_format(*format, args);
+		}
 		else
 			count += write(1, format, 1);
 		format++;

@@ -6,14 +6,14 @@
 #    By: khooftma <khooftma@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/07 15:40:07 by khooftma          #+#    #+#              #
-#    Updated: 2026/05/11 17:42:56 by khooftma         ###   ########.fr        #
+#    Updated: 2026/05/12 10:34:54 by khooftma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME	= libftprintf.a
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-SRCS	= ft_printf.c ft_putchar.c ft_putstr.c ft_puthex.c ft_putptr.c
+SRCS	= ft_printf.c ft_putchar.c ft_putstr.c ft_puthex.c ft_putptr.c ft_putnbr.c ft_putunbr.c
 OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
