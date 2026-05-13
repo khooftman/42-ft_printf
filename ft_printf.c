@@ -6,7 +6,7 @@
 /*   By: khooftma <khooftma@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 16:55:45 by khooftma          #+#    #+#             */
-/*   Updated: 2026/05/12 11:18:24 by khooftma         ###   ########.fr       */
+/*   Updated: 2026/05/13 11:33:09 by khooftma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	handle_format(char specifier, va_list args)
 	else if (specifier == 's')
 		count += ft_putstr(va_arg(args, char *));
 	else if (specifier == 'p')
-		count += ft_putptr(va_arg(args, unsigned long));
+		count += ft_putptr(va_arg(args, void *));
 	else if (specifier == 'd' || specifier == 'i')
 		count += ft_putnbr(va_arg(args, int));
 	else if (specifier == 'u')
@@ -32,7 +32,7 @@ int	handle_format(char specifier, va_list args)
 	else if (specifier == 'X')
 		count += ft_puthex(va_arg(args, unsigned int), "0123456789ABCDEF");
 	else if (specifier == '%')
-		count += write(1, "%", 1);
+		count += ft_putchar('%');
 	return (count);
 }
 
@@ -49,11 +49,16 @@ int	ft_printf(const char *format, ...)
 		{
 			format++;
 			if (*format)
+			{
 				count += handle_format(*format, args);
+				format++;
+			}
 		}
 		else
-			count += write(1, format, 1);
-		format++;
+		{
+			count += ft_putchar(*format);
+			format++;
+		}
 	}
 	va_end(args);
 	return (count);

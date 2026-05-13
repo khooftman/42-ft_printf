@@ -6,7 +6,7 @@
 /*   By: khooftma <khooftma@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 16:37:38 by khooftma          #+#    #+#             */
-/*   Updated: 2026/05/12 09:29:19 by khooftma         ###   ########.fr       */
+/*   Updated: 2026/05/13 11:14:25 by khooftma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,15 @@
 
 int	ft_putstr(char *s)
 {
-	int	i;
 	int	count;
 
-	i = 0;
 	count = 0;
 	if (!s)
 		return (ft_putstr("(null)"));
-	while (s[i])
+	while (s[count])
 	{
-		count += ft_putchar(s[i]);
-		i++;
+		ft_putchar(s[count]);
+		count++;
 	}
 	return (count);
 }
